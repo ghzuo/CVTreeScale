@@ -2,6 +2,7 @@ build
 *.log
 *.aux
 built
+build-*
 CMakeLists.txt.user
 .vscode
 .vstags
@@ -14,7 +15,8 @@ cvtreeManual.fls
 cvtreeManual.log
 cvtreeManual.synctex.gz
 __latexindent_temp.tex
-example/
-!exmaple/faa/
-!exmaple/list
+example/*
+!example/faa/
+!example/faa/*
+!example/list
 SourceTrail/

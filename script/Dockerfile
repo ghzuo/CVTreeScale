@@ -7,33 +7,27 @@
 # @Author: Dr. Guanghong Zuo
 # @Date: 2020-10-12 14:35:55
 # @Last Modified By: Dr. Guanghong Zuo
-# @Last Modified Time: 2026-05-23 Saturday 11:15:09
+# @Last Modified Time: 2026-05-23 Saturday 16:01:50
 ###
 
 ## Stage for build cvtree
 FROM alpine AS dev
 LABEL Version=0.2 \
   MAINTAINER="Guanghong Zuo<ghzuo@ucas.ac.cn>"\
-  description="Docker image for CVTree" 
+  description="Docker image for CVTree Scale" 
 
 ## for develop environment
 RUN apk --update add --no-cache g++ make cmake zlib-dev boost-dev
-RUN apk --update add --no-cache hdf5-dev --repository=http://dl-cdn.alpinelinux.org/alpine/edge/community
-RUN apk --update add --no-cache nlohmann-json --repository=http://dl-cdn.alpinelinux.org/alpine/edge/community
-
-
+RUN apk --update add --no-cache hdf5-dev nlohmann-json
 ## Build cvtree
 WORKDIR /root
-COPY ./scale /root/cvtree/scale
-COPY ./kit /root/cvtree/kit
-COPY ./CMakeLists.txt /root/cvtree/
-RUN mkdir cvtree/build/ && cd cvtree/build/ && cmake .. && make 
+COPY ./src /root/cvtree
+RUN mkdir /root/cvtree/build/ && cd /root/cvtree/build/ && cmake .. && make 
 
 ## Stage for run cvtree 
 FROM alpine AS run
 COPY --from=dev /root/cvtree/build/bin/* /usr/local/bin/
-RUN apk --update add --no-cache libgomp libstdc++
-RUN apk --update add --no-cache hdf5-dev --repository=http://dl-cdn.alpinelinux.org/alpine/edge/community
+RUN apk --update add --no-cache libgomp libstdc++ hdf5 hdf5-cpp
 
 ## for workplace
 WORKDIR /root/data

@@ -7,12 +7,12 @@
 # @Author: Dr. Guanghong Zuo
 # @Date: 2025-04-25 Friday 10:55:34
 # @Last Modified By: Dr. Guanghong Zuo
-# @Last Modified Time: 2026-05-23 Saturday 11:43:17
+# @Last Modified Time: 2026-05-23 Saturday 18:49:23
 ###
 
-# Bootstrap: docker-daemon
-Bootstrap: library
-From: alpine
+Bootstrap: docker-daemon
+# Bootstrap: library
+From: alpine:latest
 
 %files
     ../src /root/cvtree
@@ -23,24 +23,26 @@ From: alpine
     description "Singularity Container for CVTree Scale"
 
 %post
+    #  set the mirror of alpine linux to be the one in aliyun.com
+    sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
     # install dependencies
-    apk update
-    apk add --no-cache --virtual .build-deps g++ make cmake git zlib-dev zlib-static
-    apk add --no-cache --virtual .build-deps hdf5-dev nlohmann-json --repository=http://dl-cdn.alpinelinux.org/alpine/edge/community
+    apk --update add --no-cache hdf5 hdf5-cpp libgomp libstdc++
+    apk --update add --no-cache --virtual .build-deps g++ make cmake git \
+        zlib-dev hdf5-dev nlohmann-json boost-dev
+
+    # build cvtree scale
     # for github config
-    git config --global url."https://kkgithub.com".insteadOf https://github.com
-    
-    # build cvfam
+    # git config --global url."https://kkgithub.com".insteadOf https://github.com
     mkdir -p /root/cvtree/build
     cd /root/cvtree/build
-    cmake .. -DSTATIC=ON
+    cmake ..
     make
     make install
-    
+
     # clear the build dirctory and cache files
     apk del .build-deps
     rm -rf /root/cvtree/build
     rm -rf /var/cache/apk/*
-    
+
 %runscript
-    exec cvtree "$@"
+    exec cvtreeScl "$@"

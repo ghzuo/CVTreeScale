@@ -33,13 +33,14 @@ preferably whole-genome data, for phylogenetic studies. CVTree Scale is a new ve
 4. make
 5. make install (_option_)
 
-### Run Programs in Singularity
+### Run Programs in Singularity/Docker
 
-1. Install singularity. Please refer to the [official website of singularity](https://singularity.readthedocs.io/en/latest/index.html) for more detail.
-   [singularity](https://singularity.readthedocs.io/en/latest/index.html)
-2. run cvtree program by: `singularity run script/cvtree.sif cvtreeScl -G faa`
-3. you can also build cvtree.sif by yourself (script/cvtree.def):
+1. Install singularity. Please refer to the [official website of singularity](https://sylabs.io/docs/) for more detail.
+2. run cvtreeScl program by: `singularity run script/cvtree.sif cvtreeScl -G faa`
+3. You can also build cvtree.sif by yourself (script/cvtree.def):
    `singularity build --fakeroot cvtree.sif cvtree.def`
+4. A Dockerfile is provided to build the docker image in the script folder, you can build it by:
+   `docker build -t cvtree-scale . -f script/Dockerfile`
 
 ## Run Programs with Example
 
@@ -53,9 +54,5 @@ More detail of the command usage can be obtaion by `-h` option.
 
 ## Reference
 
-- Guanghong Zuo (2021) CVTree: A Parallel Alignment-free Phylogeny
-  and Taxonomy Tool based on Composition Vectors of Genomes,
-  BioRxiv doi:10.1101/2021.02.04.429726
-- Ji Qi, Bin Wang, Bailin Hao (2004) Whole proteome prokaryote phylogeny
-  without sequence alignment: a K-string composition approach, J Mol
-  Evol, 58: 1–11
+- Guanghong Zuo (2026) CVTree Scale: The large-scale data edition of Composition Vector Tree. **In Preparation**
+- Guanghong Zuo (2021) CVTree: A Parallel Alignment-free Phylogeny and Taxonomy Tool Based on Composition Vectors of Genomes. Genomics Proteomics & Bioinformatics, 19, 662-667.
