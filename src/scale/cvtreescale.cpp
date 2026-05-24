@@ -75,7 +75,7 @@ int main(int argc, char *argv[]) {
     if (cvalist.size() > 1) {
       for (auto ita = cvalist.begin(); ita != cvalist.end(); ++ita) {
         for (auto itb = ita + 1; itb != cvalist.end(); ++itb) {
-          // (*ita)->getInterDist(**itb, dm);
+          (*ita)->getInterDist(**itb, dm);
         }
       }
       theInfo("Obtained the inter-distance between CV arrays");
