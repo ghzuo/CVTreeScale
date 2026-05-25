@@ -7,7 +7,7 @@
  * @Author: Dr. Guanghong Zuo
  * @Date: 2022-03-16 12:10:27
  * @Last Modified By: Dr. Guanghong Zuo
- * @Last Modified Time: 2026-05-23 Saturday 09:48:51
+ * @Last Modified Time: 2026-05-25 Monday 13:00:49
  */
 
 #include "cvtreescale.h"
@@ -75,7 +75,7 @@ int main(int argc, char *argv[]) {
     if (cvalist.size() > 1) {
       for (auto ita = cvalist.begin(); ita != cvalist.end(); ++ita) {
         for (auto itb = ita + 1; itb != cvalist.end(); ++itb) {
-          (*ita)->getInterDist(**itb, dm);
+          (*ita)->getInterDist(myargs.dmeth, **itb, dm);
         }
       }
       theInfo("Obtained the inter-distance between CV arrays");
