@@ -7,7 +7,7 @@
  * @Author: Dr. Guanghong Zuo
  * @Date: 2022-03-16 12:10:27
  * @Last Modified By: Dr. Guanghong Zuo
- * @Last Modified Time: 2023-01-16 15:56:57
+ * @Last Modified Time: 2026-05-26 Tuesday 18:41:04
  */
 
 #ifndef DISTMETH_H
@@ -81,7 +81,7 @@ struct Euclidean : public DistMeth4CVA {
 
   void introDist(vector<CVatom> &, vector<double> &, MdistNoName &) override;
   void interDist(vector<CVatom> &, vector<double> &, vector<CVatom> &,
-                 vector<double> &, vector<double> &);
+                 vector<double> &, vector<double> &) override;
   float scale(float, float, float) override;
 };
 
@@ -94,7 +94,7 @@ struct InterList : public DistMeth4CVA {
 
   void introDist(vector<CVatom> &, vector<double> &, MdistNoName &) override;
   void interDist(vector<CVatom> &, vector<double> &, vector<CVatom> &,
-                 vector<double> &, vector<double> &);
+                 vector<double> &, vector<double> &) override;
   float scale(float, float, float) override;
 };
 
@@ -106,7 +106,7 @@ struct Min2Max : public DistMeth4CVA {
 
   void introDist(vector<CVatom> &, vector<double> &, MdistNoName &) override;
   void interDist(vector<CVatom> &, vector<double> &, vector<CVatom> &,
-                 vector<double> &, vector<double> &);
+                 vector<double> &, vector<double> &) override;
   float scale(float, float, float) override;
 };
 
@@ -119,7 +119,7 @@ struct InterSet : public DistMeth4CVA {
 
   void introDist(vector<CVatom> &, vector<double> &, MdistNoName &) override;
   void interDist(vector<CVatom> &, vector<double> &, vector<CVatom> &,
-                 vector<double> &, vector<double> &);
+                 vector<double> &, vector<double> &) override;
   float scale(float, float, float) override;
 };
 
@@ -131,7 +131,7 @@ struct Dice : public DistMeth4CVA {
 
   void introDist(vector<CVatom> &, vector<double> &, MdistNoName &) override;
   void interDist(vector<CVatom> &, vector<double> &, vector<CVatom> &,
-                 vector<double> &, vector<double> &);
+                 vector<double> &, vector<double> &) override;
   float scale(float, float, float) override;
 };
 
@@ -143,7 +143,7 @@ struct ItoU : public DistMeth4CVA {
 
   void introDist(vector<CVatom> &, vector<double> &, MdistNoName &) override;
   void interDist(vector<CVatom> &, vector<double> &, vector<CVatom> &,
-                 vector<double> &, vector<double> &);
+                 vector<double> &, vector<double> &) override;
   float scale(float, float, float) override;
 };
 

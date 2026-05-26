@@ -1,14 +1,14 @@
-###
-# Copyright (c) 2018  Wenzhou Institute, University of Chinese Academy of Sciences.
-# See the accompanying Manual for the contributors and the way to cite this work.
-# Comments and suggestions welcome. Please contact
+# ~~~
+# Copyright (c) 2026
+# See the accompanying Manual for the contributors and the way to
+# cite this work. Comments and suggestions welcome. Please contact
 # Dr. Guanghong Zuo <ghzuo@ucas.ac.cn>
 # 
 # @Author: Dr. Guanghong Zuo
-# @Date: 2017-09-01 15:55:03
+# @Date: 2025-12-06 Saturday 14:35:00
 # @Last Modified By: Dr. Guanghong Zuo
-# @Last Modified Time: 2025-12-02 Tuesday 17:21:43
-###
+# @Last Modified Time: 2026-05-26 Tuesday 14:48:40
+# ~~~
 
 SET(KITHEADS 
   stringOpt.h  memory.h jsonctl.h
